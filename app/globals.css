@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+
+
+
+html,
+body {
+  height: 100%;
+}
+
+/* Warm paper canvas: a faint sunlit wash rather than a flat fill. */
+body {
+  @apply bg-ink-50 font-sans text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(85, 138, 83, 0.07), transparent 60%),
+    radial-gradient(700px 420px at 92% 0%, rgba(201, 138, 34, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(116, 162, 113, 0.08), transparent 60%),
+    radial-gradient(700px 420px at 92% 0%, rgba(201, 138, 34, 0.05), transparent 60%);
+}
+
+h1,
+h2 {
+  @apply font-display;
+  letter-spacing: -0.012em;
+}
+
+* {
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-ink-300 dark:bg-ink-800;
+}
+*::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink-400 dark:bg-ink-700;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  @apply bg-emerald-200 text-emerald-900;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium
+           transition-all duration-150 active:scale-[.98]
+           disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-default {
+    @apply border-ink-200 bg-white/80 text-ink-700 shadow-soft backdrop-blur-sm
+           hover:border-ink-300 hover:bg-white hover:text-ink-900
+           dark:border-ink-800 dark:bg-ink-900/80 dark:text-ink-200 dark:hover:border-ink-700 dark:hover:bg-ink-800;
+  }
+  .btn-primary {
+    @apply border-transparent bg-emerald-700 text-ink-50 shadow-soft hover:bg-emerald-600
+           dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500;
+  }
+  .btn-accent {
+    @apply border-transparent bg-rose-600 text-white shadow-soft hover:bg-rose-500;
+  }
+  .btn-danger {
+    @apply border-transparent bg-rose-700 text-white shadow-soft hover:bg-rose-600;
+  }
+  .btn-ghost {
+    @apply border-transparent text-ink-500 hover:bg-ink-200/70 hover:text-ink-900
+           dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100;
+  }
+  .btn-xs {
+    @apply px-2 py-1 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-200 bg-white/90 px-3 py-1.5 text-sm text-ink-900 transition
+           placeholder:text-ink-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-600/10
+           dark:border-ink-800 dark:bg-ink-950/60 dark:text-ink-100 dark:placeholder:text-ink-600
+           dark:focus:border-emerald-600 dark:focus:bg-ink-950 dark:focus:ring-emerald-500/15;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-[0.07em] text-ink-500 dark:text-ink-400;
+  }
+  .card {
+    @apply rounded-xl border border-ink-200 bg-white/85 shadow-soft backdrop-blur-sm
+           dark:border-ink-800 dark:bg-ink-900/80;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium;
+  }
+  .kbd {
+    @apply rounded border border-ink-300 bg-ink-100 px-1 font-mono text-[10px] text-ink-600
+           dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300;
+  }
+  /* hairline divider that fades at both ends — softer than a full-width rule */
+  .rule {
+    @apply h-px w-full border-0;
+    background: linear-gradient(90deg, transparent, rgb(214 200 185 / 0.9), transparent);
+  }
+  .dark .rule {
+    background: linear-gradient(90deg, transparent, rgb(58 54 46 / 0.9), transparent);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
